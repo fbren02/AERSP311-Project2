@@ -213,3 +213,6 @@ xlabel('Distance along contour, s (ft)');
 ylabel('Coefficient contribution (-)');
 legend('dC_d, pressure','dC_l, pressure','Location','best');
 xlim([0 path_length]);
+
+%% 7. Save the five figures and the numerical results
+output_folder = fullfile()
