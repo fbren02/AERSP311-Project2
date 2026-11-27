@@ -21,4 +21,11 @@ gamma = 1.4;
 mu_inf = 3.62e-7;                                   % Dynamic viscosity
 c = grid.chord;                                     % Chord length: 1ft
 
-a_inf = sqrt(gamma*R*T_inf);                        % Speed of sound(ft/s)
+a_inf = sqrt(gamma*R*T_inf);                        % Speed of sound (ft/s)
+U_inf = M*a_inf;                                    % Freestream speed (ft/s)
+rho_inf = Re*mu_inf/(U_inf*c);                      % Freestream density (slug/ft^3)
+p_inf = rho_inf*R*T_inf;                            % Freestream pressure (lbf/ft^2)
+q_inf = 0.5*rho_inf*U_inf^2;                        % Dynamic pressure (lb/ft^2)
+force_ref = q_inf*c;                                % Reference force per unit span (lbf/ft)
+
+%% 2. Control boundary and calculating its geometry
