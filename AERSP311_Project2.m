@@ -5,21 +5,21 @@
 clear; clc; close all;
 
 %% Load data
-scipt_folder = fileparts(mfilename('fullpath'));
-if isempty(scipt_folder)
-    scipt_folder = pwd;
+script_folder = fileparts(mfilename('fullpath'));
+if isempty(script_folder)
+    script_folder = pwd;
 end
-load(fullfile(scipt_folder,'Project2_data.mat'),'grid','flow');
+load(fullfile(script_folder,'Project2_data.mat'),'grid','flow');
 
 %% 1. Calculate freestream properties
-Re = flow.Re;                                       % Reynolds number
+Re = double(flow.Re);                                       % Reynolds number
 M = flow.Mach;                                      % Mach number
-alpha = flow.alpha;                                 % Angle of attack
+alpha = double(flow.alpha);                                 % Angle of attack
 T_inf = flow.Tinf;                                  % Temperature
 R = flow.R;                                         % Gas constant
 gamma = 1.4;                                        
 mu_inf = 3.62e-7;                                   % Dynamic viscosity
-c = grid.chord;                                     % Chord length: 1ft
+c = double(grid.chord);                                     % Chord length: 1ft
 
 a_inf = sqrt(gamma*R*T_inf);                        % Speed of sound (ft/s)
 U_inf = M*a_inf;                                    % Freestream speed (ft/s)
@@ -33,29 +33,31 @@ grid_loop = 2;
 x = grid.x(:,grid_loop);
 y = grid.y(:,grid_loop);
 
-x_direc = diff(x);                                  % Segment x-displacement (ft)
-y_direc = diff(y);                                  % Segment y-displacement (ft)
+x_direc = grid.x(2:end,grid_loop)-grid.x(1:end-1,grid_loop);  % Segment x-displacement (ft)
+y_direc = grid.y(2:end,grid_loop)-grid.y(1:end-1,grid_loop);                                  % Segment y-displacement (ft)
 s_length = sqrt(x_direc.^2+y_direc.^2);             % Individual segment lengths (ft)
 s_total = cumsum(s_length);                         % Distance to segment endpoints (ft)
-s_mid = s_total-0.5*s_length;                       % Distance to segment midpoints (ft)
 path_length = s_total(end);
 
 nx = y_direc./s_length;                             % Clockwise rotation gives outward normal
 ny = -x_direc./s_length;
-x_mid = 0.5*(x(1:end-1)+x(2:end));
-y_mid = 0.5*(y(1:end-1)+y(2:end));
+x_mid = (x(2:end)+x(1:end-1))./2;
+y_mid = (y(2:end)+y(1:end-1))./2;
 
 %% 3. Averaging the flow quantities to each segment midpoint
-u_mid = 0.5*(flow.u(1:end-1,grid_loop)+flow.u(2:end,grid_loop));
-v_mid = 0.5*(flow.v(1:end-1,grid_loop)+flow.v(2:end,grid_loop));
-rho_mid = 0.5*(flow.rho(1:end-1,grid_loop)+flow.rho(2:end,grid_loop));
-p_mid = 0.5*(flow.p(1:end-1,grid_loop)+flow.p(2:end,grid_loop));
+u_mid = (flow.u(2:end,grid_loop)+flow.u(1:end-1,grid_loop))./2;
+v_mid = (flow.v(2:end,grid_loop)+flow.v(1:end-1,grid_loop))./2;
+rho_mid = (flow.rho(2:end,grid_loop)+flow.rho(1:end-1,grid_loop))./2;
+p_mid = (flow.p(2:end,grid_loop)+flow.p(1:end-1,grid_loop))./2;
 p_gauge = p_mid-p_inf;
 
 
 %% 4. Momentum and pressure contributions for each segment
-V_dot_n = u_mid.*nx+v_mid.*ny;                      % Normal velocity (ft/s)
-mass_flux = rho_mid.*V_dot_n.*s_length;             % Per unit span: slug/(ft*s)
+Uvec = [u_mid v_mid];                               % One velocity vector per row
+nvec = [nx ny];                                     % One normal vector per row
+flux_vel = dot(Uvec,nvec,2);                        % U dot n for each segment
+
+mass_flux = rho_mid.*flux_vel.*s_length;             % Per unit span: slug/(ft*s)
 
 % Mx,My are the outgoing momentum-flux terms in fluid eq
 Mx = mass_flux.*u_mid;                              % lbf/ft
@@ -152,9 +154,9 @@ legend('Control boundary', 'Outward unit normals (scaled)', 'Location', 'best');
 
 figure(2);
 set(gcf,'Color','w');
-plot(s_mid,u_mid,'Color',blue,'LineWidth',1.2);
+plot(s_total,u_mid,'Color',blue,'LineWidth',1.2);
 grid on;
-xlabel('Distance along contour, s (ft)');
+xlabel('Distance along contour, starting at TE (ft)');
 ylabel('u (ft/s)');
 title('Midpoint x-velocity');
 legend('u at segment midpoints','Location','best');
@@ -162,9 +164,9 @@ xlim([0 path_length]);
 
 figure(3);
 set(gcf,'Color','w');
-plot(s_mid,v_mid,'Color',red,'LineWidth',1.2);
+plot(s_total,v_mid,'Color',red,'LineWidth',1.2);
 grid on;
-xlabel('Distance along contour, s(ft)');
+xlabel('Distance along contour, starting at TE (ft)');
 ylabel('v (ft/s)');
 title('Midpoint y-velocity');
 legend('v at segment midpoints','Location','best');
@@ -173,21 +175,21 @@ xlim([0 path_length]);
 figure(4);
 set(gcf,'Color','w');
 subplot(2,1,1);
-plot(s_mid,dD_mom,'Color',blue,'LineWidth',1.1);
+plot(s_total,dD_mom,'Color',blue,'LineWidth',1.1);
 hold on;
-plot(s_mid,dL_mom,'Color',red,'LineWidth',1.1);
+plot(s_total,dL_mom,'Color',red,'LineWidth',1.1);
 grid on;
-xlabel('Distance along contour, s(ft)');
+xlabel('Distance along contour, starting at TE (ft)');
 ylabel('Force / span (lbf/ft)');
 title('Momentum-flux contribution from each segment');
 legend('Drag contribution','Lift contribution','Location','best');
 xlim([0 path_length]);
 subplot(2,1,2);
-plot(s_mid,dCd_mom,'Color',blue,'LineWidth',1.1);
+plot(s_total,dCd_mom,'Color',blue,'LineWidth',1.1);
 hold on;
-plot(s_mid,dCl_mom,'Color',red,'LineWidth',1.1);
+plot(s_total,dCl_mom,'Color',red,'LineWidth',1.1);
 grid on
-xlabel('Distance along contour, s(ft)');
+xlabel('Distance along contour, starting at TE (ft)');
 ylabel('Coefficient contribution (-)');
 legend('dC_d, momentum','dC_l, momentum','Location','best');
 xlim([0 path_length]);
@@ -195,24 +197,28 @@ xlim([0 path_length]);
 figure(5);
 set(gcf,'Color','w');
 subplot(2,1,1);
-plot(s_mid,dD_pres,'Color',blue,'LineWidth',1.1);
+plot(s_total,dD_pres,'Color',blue,'LineWidth',1.1);
 hold on;
-plot(s_mid,dL_pres,'Color',red,'LineWidth',1.1);
+plot(s_total,dL_pres,'Color',red,'LineWidth',1.1);
 grid on;
-xlabel('Distance along contour, s (ft)');
+xlabel('Distance along contour, starting at TE (ft)');
 ylabel('Force / span (lbf/ft)');
 title('Gauge-pressure contribution from each segment');
 legend('Drag contribution','Lift contribution','Location','best');
 xlim([0 path_length]);
 subplot(2,1,2);
-plot(s_mid,dCd_pres,'Color',blue,'LineWidth',1.1);
+plot(s_total,dCd_pres,'Color',blue,'LineWidth',1.1);
 hold on;
-plot(s_mid,dCl_pres,'Color',red,'LineWidth',1.1);
+plot(s_total,dCl_pres,'Color',red,'LineWidth',1.1);
 grid on;
-xlabel('Distance along contour, s (ft)');
+xlabel('Distance along contour, starting at TE (ft)');
 ylabel('Coefficient contribution (-)');
 legend('dC_d, pressure','dC_l, pressure','Location','best');
 xlim([0 path_length]);
 
 %% 7. Save the five figures and the numerical results
-output_folder = fullfile()
+output_folder = fullfile(script_folder,'figures&results');
+if ~exist(output_folder, 'dir')
+    mkdir(output_folder);
+end
+figure_names = {'01_Control_boundary','02'}
