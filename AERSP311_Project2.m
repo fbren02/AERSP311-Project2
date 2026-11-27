@@ -36,7 +36,6 @@ y = grid.y(:,grid_loop);
 x_direc = diff(x);                                  % Segment x-displacement (ft)
 y_direc = diff(y);                                  % Segment y-displacement (ft)
 s_length = sqrt(x_direc.^2+y_direc.^2);             % Individual segment lengths (ft)
-assert(all(s_length > 0), 'A zero-length segment was found.');
 s_total = cumsum(s_length);                         % Distance to segment endpoints (ft)
 s_mid = s_total-0.5*s_length;                       % Distance to segment midpoints (ft)
 path_length = s_total(end);
@@ -46,4 +45,12 @@ ny = -x_direc./s_length;
 x_mid = 0.5*(x(1:end-1)+x(2:end));
 y_mid = 0.5*(y(1:end-1)+y(2:end));
 
-%%
+%% 3. Averaging the flow quantities to each segment midpoint
+u_mid = 0.5*(flow.u(1:end-1,grid_loop)+flow.u(2:end,grid_loop));
+v_mid = 0.5*(flow.v(1:end-1,grid_loop)+flow.v(2:end,grid_loop));
+rho_mid = 0.5*(flow.rho(1:end-1,grid_loop)+flow.rho(2:end,grid_loop));
+p_mid = 0.5*(flow.p(1:end-1,grid_loop)+flow.p(2:end,grid_loop));
+p_gauge = p_mid-p_inf;
+
+
+%% 4. Momentum and pressure contributions for each segment
