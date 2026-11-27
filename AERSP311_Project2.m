@@ -12,14 +12,14 @@ end
 load(fullfile(script_folder,'Project2_data.mat'),'grid','flow');
 
 %% 1. Calculate freestream properties
-Re = double(flow.Re);                                       % Reynolds number
+Re = double(flow.Re);                               % Reynolds number
 M = flow.Mach;                                      % Mach number
-alpha = double(flow.alpha);                                 % Angle of attack
+alpha = double(flow.alpha);                         % Angle of attack
 T_inf = flow.Tinf;                                  % Temperature
 R = flow.R;                                         % Gas constant
 gamma = 1.4;                                        
 mu_inf = 3.62e-7;                                   % Dynamic viscosity
-c = double(grid.chord);                                     % Chord length: 1ft
+c = double(grid.chord);                             % Chord length: 1ft
 
 a_inf = sqrt(gamma*R*T_inf);                        % Speed of sound (ft/s)
 U_inf = M*a_inf;                                    % Freestream speed (ft/s)
@@ -33,13 +33,13 @@ grid_loop = 2;
 x = grid.x(:,grid_loop);
 y = grid.y(:,grid_loop);
 
-x_direc = grid.x(2:end,grid_loop)-grid.x(1:end-1,grid_loop);  % Segment x-displacement (ft)
-y_direc = grid.y(2:end,grid_loop)-grid.y(1:end-1,grid_loop);                                  % Segment y-displacement (ft)
-s_length = sqrt(x_direc.^2+y_direc.^2);             % Individual segment lengths (ft)
-s_total = cumsum(s_length);                         % Distance to segment endpoints (ft)
+x_direc = grid.x(2:end,grid_loop)-grid.x(1:end-1,grid_loop);        % Segment x-displacement (ft)
+y_direc = grid.y(2:end,grid_loop)-grid.y(1:end-1,grid_loop);        % Segment y-displacement (ft)
+s_length = sqrt(x_direc.^2+y_direc.^2);                             % Individual segment lengths (ft)
+s_total = cumsum(s_length);                                         % Distance to segment endpoints (ft)
 path_length = s_total(end);
 
-nx = y_direc./s_length;                             % Clockwise rotation gives outward normal
+nx = y_direc./s_length;                                             % Clockwise rotation gives outward normal
 ny = -x_direc./s_length;
 x_mid = (x(2:end)+x(1:end-1))./2;
 y_mid = (y(2:end)+y(1:end-1))./2;
