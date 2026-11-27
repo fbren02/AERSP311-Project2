@@ -25,7 +25,7 @@ a_inf = sqrt(gamma*R*T_inf);                        % Speed of sound (ft/s)
 U_inf = M*a_inf;                                    % Freestream speed (ft/s)
 rho_inf = Re*mu_inf/(U_inf*c);                      % Freestream density (slug/ft^3)
 p_inf = rho_inf*R*T_inf;                            % Freestream pressure (lbf/ft^2)
-q_inf = 0.5*rho_inf*U_inf^2;                        % Dynamic pressure (lb/ft^2)
+q_inf = 0.5*rho_inf*U_inf^2;                        % Dynamic pressure (lbf/ft^2)
 force_ref = q_inf*c;                                % Reference force per unit span (lbf/ft)
 
 %% 2. Control boundary and calculating its geometry
@@ -65,7 +65,7 @@ My = mass_flux.*v_mid;                              % lbf/ft
 Px = p_gauge.*nx.*s_length;                         % Integral of p*n
 Py = p_gauge.*ny.*s_length;                         
 
-% Reaction of the force of the airfoil on the fluid
+% Force on the airfoil is opposite to the airfoil on fluid reaction
 dFx_mom = -Mx;
 dFy_mom = -My;
 dFx_pres = -Px;
@@ -120,6 +120,7 @@ fprintf('\ncontribution Cd Cl\n');
 fprintf('Momentum % .9e % .9e\n',sum(dCd_mom),sum(dCl_mom));
 fprintf('Pressure % .9e % .9e\n',sum(dCd_pres),sum(dCl_pres));
 fprintf('Total % .9e % .9e\n',Cd,Cl);
+fprintf('CFD % .9e % .9e\n',Cd_CFD,Cl_CFD);
 fprintf('Signed error % .6f %% % .6f %%\n',Cd_error_pct,Cl_error_pct);
 
 fprintf('\nFx = %.9f lbf/ft; Fy = %.9f lbf/ft\n',Fx,Fy);
