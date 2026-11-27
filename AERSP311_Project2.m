@@ -123,4 +123,29 @@ fprintf('Signed error % .6f %% % .6f %%\n',Cd_error_pct,Cl_error_pct);
 fprintf('\nFx = %.9f lbf/ft; Fy = %.9f lbf/ft\n',Fx,Fy);
 fprintf('D = %.9f lbf/ft; L = %.9f lbf/ft\n',D,L);
 
+%% 6. Figures
+blue = [0 0.35 0.70];
+red = [0.80 0.20 0.15];
 
+figure(1); set(gcf, 'Color', 'w', 'Position',[100 100 1100 480]);
+subplot(1,2,1);
+plot(x,y,'kx-','MarkerSize',2); 
+hold on;
+quiver(x_mid,y_mid,0.018*c*nx,0.018*c*ny,0,'Color',red);
+axis equal;
+grid on;
+xlabel('x (ft)');
+ylabel('y (ft)');
+title(sprintf('Control boundary: column %d',grid_loop));
+legend('Control boundary','Outward unit normals (scaled)','Location','best');
+subplot(1,2,2);
+plot(x,y,'kx-','MarkerSize',3);
+hold on;
+quiver(x_mid,y_mid,0.008*c*nx,0.008*c*ny,0,'Color',red);
+axis equal;
+xlim([-0.015 0.06]*c);
+ylim([-0.025 0.055]*c);
+grid on;
+xlabel('x (ft)'); ylabel('y (ft)');
+title('Leading-edge detail');
+legend('Control boundary', 'Outward unit normals (scaled)', 'Location', 'best');
