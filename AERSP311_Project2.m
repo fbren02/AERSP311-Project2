@@ -149,3 +149,23 @@ grid on;
 xlabel('x (ft)'); ylabel('y (ft)');
 title('Leading-edge detail');
 legend('Control boundary', 'Outward unit normals (scaled)', 'Location', 'best');
+
+figure(2);
+set(gcf,'Color','w');
+plot(s_mid,u_mid,'Color',blue,'LineWidth',1.2);
+grid on;
+xlabel('Distance along contour, s (ft)');
+ylabel('u (ft/s)');
+title('Midpoint x-velocity');
+legend('u at segment midpoints','Location','best');
+xlim([0 path_length]);
+
+figure(3);
+set(gcf,'Color','w');
+plot(s_mid,v_mid,'Color',red,'LineWidth',1.2);
+grid on;
+xlabel('Distance along contour, s(ft)');
+ylabel('v (ft/s)');
+title('Midpoint y-velocity');
+legend('v at segment midpoints','Location','best');
+xlim([0 path_length]);
