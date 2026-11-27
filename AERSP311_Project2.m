@@ -13,7 +13,7 @@ load(fullfile(scipt_folder,'Project2_data.mat'),'grid','flow');
 
 %% 1. Calculate freestream properties
 Re = flow.Re;                                       % Reynolds number
-M = flow.mach;                                      % Mach number
+M = flow.Mach;                                      % Mach number
 alpha = flow.alpha;                                 % Angle of attack
 T_inf = flow.Tinf;                                  % Temperature
 R = flow.R;                                         % Gas constant
@@ -96,8 +96,8 @@ D = D_mom+D_pres;
 L = L_mom+L_pres;
 Fx = sum(dFx_mom+dFx_pres);
 Fy = sum(dFy_mom+dFy_pres);
-Cd = D/force_refl;
-Cl = L/force_refl;
+Cd = D/force_ref;
+Cl = L/force_ref;
 
 Cl_CFD = 0.908;
 Cd_CFD = 0.00867;
@@ -112,7 +112,7 @@ fprintf('Freestream pressure = %.6f lbf/ft^2\n',p_inf);
 fprintf('Dynamic pressure = %.6f lbf/ft^2\n',q_inf);
 fprintf('Selected grid column = %d\n',grid_loop);
 fprintf('Number of segments = %d\n',length(s_length));
-fprintf('Total contour length = %.9f ft\n',path_lenth);
+fprintf('Total contour length = %.9f ft\n',path_length);
 
 fprintf('\ncontribution Cd Cl\n');
 fprintf('Momentum % .9e % .9e\n',sum(dCd_mom),sum(dCl_mom));
