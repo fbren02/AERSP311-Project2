@@ -83,3 +83,44 @@ dCd_pres = dD_pres/force_ref;
 dCl_pres = dL_pres/force_ref;
 dCd = dCd_mom+dCd_pres;
 dCl = dCl_mom+dCl_pres;
+
+
+%% 5. Integration and comparison with CFD
+% Each segment contribution contains ds already, so only needs to be summed
+% once
+D_mom = sum(dD_mom);
+L_mom = sum(dL_mom);
+D_pres = sum(dD_pres);
+L_pres = sum(dL_pres);
+D = D_mom+D_pres;
+L = L_mom+L_pres;
+Fx = sum(dFx_mom+dFx_pres);
+Fy = sum(dFy_mom+dFy_pres);
+Cd = D/force_refl;
+Cl = L/force_refl;
+
+Cl_CFD = 0.908;
+Cd_CFD = 0.00867;
+Cl_error_pct = 100*(Cl-Cl_CFD)/Cl_CFD;
+Cd_error_pct = 100*(Cd-Cd_CFD)/Cd_CFD;
+
+fprintf('\nAERSP311 - Project 2\n');
+fprintf('Freestream speed of sound = %.6f ft/s\n',a_inf);
+fprintf('Freestream velocity = %.6f ft/s\n',U_inf);
+fprintf('Freestream density = %.10f slug/ft^3\n',rho_inf);
+fprintf('Freestream pressure = %.6f lbf/ft^2\n',p_inf);
+fprintf('Dynamic pressure = %.6f lbf/ft^2\n',q_inf);
+fprintf('Selected grid column = %d\n',grid_loop);
+fprintf('Number of segments = %d\n',length(s_length));
+fprintf('Total contour length = %.9f ft\n',path_lenth);
+
+fprintf('\ncontribution Cd Cl\n');
+fprintf('Momentum % .9e % .9e\n',sum(dCd_mom),sum(dCl_mom));
+fprintf('Pressure % .9e % .9e\n',sum(dCd_pres),sum(dCl_pres));
+fprintf('Total % .9e % .9e\n',Cd,Cl);
+fprintf('Signed error % .6f %% % .6f %%\n',Cd_error_pct,Cl_error_pct);
+
+fprintf('\nFx = %.9f lbf/ft; Fy = %.9f lbf/ft\n',Fx,Fy);
+fprintf('D = %.9f lbf/ft; L = %.9f lbf/ft\n',D,L);
+
+
