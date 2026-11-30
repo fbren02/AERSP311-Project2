@@ -217,9 +217,3 @@ ylabel('Coefficient contribution (-)');
 legend('dC_d, pressure','dC_l, pressure','Location','best');
 xlim([0 path_length]);
 
-%% 7. Save the five figures and the numerical results
-output_folder = fullfile(script_folder,'figures&results');
-if ~exist(output_folder, 'dir')
-    mkdir(output_folder);
-end
-figure_names = {'01_Control_boundary','02'}
