@@ -1,4 +1,5 @@
 %%AERSP311 - Project 2: Control-volume lift and drag
+%%Francesco Brenna & Ethan Georgoff
 %This script and Project2_data.mat need to be in the same folder before
 %running this script.
 
