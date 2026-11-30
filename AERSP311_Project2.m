@@ -218,3 +218,15 @@ ylabel('Coefficient contribution (-)');
 legend('dC_d, pressure','dC_l, pressure','Location','best');
 xlim([0 path_length]);
 
+%Make every figure, subplot, and legend use a white background
+for k = 1:5
+    fig = figure(k);
+    set(fig, 'Color','w');
+
+    ax = findall(fig,'Type','axes');
+    set(ax,'Color','w','XColor','k','YColor','k');
+
+    set(findall(fig,'Type','text'),'Color','k');
+
+    set(findall(fig,'Type','legend'),'Color','w','TextColor','k','EdgeColor','k');
+end
