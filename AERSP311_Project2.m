@@ -117,12 +117,12 @@ fprintf('Selected grid column = %d\n',grid_loop);
 fprintf('Number of segments = %d\n',length(s_length));
 fprintf('Total contour length = %.9f ft\n',path_length);
 
-fprintf('\ncontribution Cd Cl\n');
-fprintf('Momentum % .9e % .9e\n',sum(dCd_mom),sum(dCl_mom));
-fprintf('Pressure % .9e % .9e\n',sum(dCd_pres),sum(dCl_pres));
-fprintf('Total % .9e % .9e\n',Cd,Cl);
-fprintf('CFD % .9e % .9e\n',Cd_CFD,Cl_CFD);
-fprintf('Signed error % .6f %% % .6f %%\n',Cd_error_pct,Cl_error_pct);
+fprintf('\nContribution         Cd                Cl\n');
+fprintf('Momentum       % .9e % .9e\n',sum(dCd_mom),sum(dCl_mom));
+fprintf('Pressure       % .9e % .9e\n',sum(dCd_pres),sum(dCl_pres));
+fprintf('Total          % .9e % .9e\n',Cd,Cl);
+fprintf('CFD            % .9e % .9e\n',Cd_CFD,Cl_CFD);
+fprintf('Signed error   % .6f%%      % .6f%%\n',Cd_error_pct,Cl_error_pct);
 
 fprintf('\nFx = %.9f lbf/ft; Fy = %.9f lbf/ft\n',Fx,Fy);
 fprintf('D = %.9f lbf/ft; L = %.9f lbf/ft\n',D,L);
